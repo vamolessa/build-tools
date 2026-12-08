@@ -19,15 +19,14 @@ pushd peppito
 git submodule set-url foundation https://git.sr.ht/~lessa/foundation
 git submodule update --init --recursive
 chmod a+x foundation/bootstrap.sh && foundation/bootstrap.sh || exit 1
-chmod a+x au && ./au --release build.tcl || exit 1
+chmod a+x build && ./build --release || exit 1
 popd
 
 #git clone https://git.sr.ht/~lessa/lsp
 #pushd lsp
 #git submodule set-url foundation https://git.sr.ht/~lessa/foundation
 #git submodule update --init --recursive
-#chmod a+x build.sh
-#./build.sh --release || exit 1
+#chmod a+x build.sh && ./build.sh --release || exit 1
 #popd
 
 popd
@@ -39,7 +38,7 @@ echo "built all tools"
 rm -rf tools-$OS
 mkdir tools-$OS
 
-cp tools/peppito/build/peppito tools-$OS || exit 1
+cp tools/peppito/out/peppito tools-$OS || exit 1
 #cp tools/lsp/build/lsp tools-$OS || exit 1
 
 echo "created tools-$OS dir"
